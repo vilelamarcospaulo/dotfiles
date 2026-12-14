@@ -9,6 +9,7 @@ DOTFILES="$(cd "$(dirname "$0")" && pwd)"
 LINKS="
 config/nvim .config/nvim
 config/wezterm .config/wezterm
+config/rex .config/rex
 config/ghostty .config/ghostty
 config/atuin .config/atuin
 config/aerospace .config/aerospace
@@ -31,6 +32,8 @@ echo "$LINKS" | while read -r src rel; do
   echo "Symlinking $DOTFILES/$src -> $target"
   ln -s "$DOTFILES/$src" "$target"
 done
+
+sh "$DOTFILES/config/rex/setup.sh"
 
 # machine-local escapes, sourced/included by the tracked configs above.
 # Anything with a machine path or an identity in it belongs here, not in git.
