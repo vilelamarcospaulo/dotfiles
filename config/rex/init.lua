@@ -1,6 +1,13 @@
 -- Pane bindings migrated from config/wezterm/config/pane.lua.
 -- Docs: https://www.superlogical.com/rex/docs/customize/keyboard-shortcuts
 
+-- Open the command palette with Cmd+K instead of Cmd+Shift+P.
+rex.unbind('cmd+shift+p', 'client.palette.toggle')
+rex.bind('cmd+k', 'client.palette.toggle')
+
+-- Clear the terminal while keeping Cmd+K for the command palette.
+rex.bind('cmd+shift+k', 'com.superlogical.terminal.clear')
+
 -- Split right/down using the current pane's shell context.
 rex.bind('ctrl+\\', 'pane.split', { direction = 'right' })
 rex.bind('ctrl+alt+\\', 'pane.split', { direction = 'down' })
